@@ -10,12 +10,12 @@ class e_winrar{
     }
     public static function install(){
         if(!is_file("C:/Program Files/WinRAR/Rar.exe") && is_admin::check()){
-            downloader::downloadFile("https://www.win-rar.com/fileadmin/winrar-versions/winrar/winrar-x64-624.exe","C:/Program Files/WinRAR/installer-winrar-x64-624.exe");
-            mklog('general','Instlling WinRAR',false);
-            exec("\"C:\\Program Files\\WinRAR\\installer-winrar-x64-624.exe\" /s");
+            downloader::downloadFile("https://www.win-rar.com/fileadmin/winrar-versions/winrar/winrar-x64-713.exe","C:/Program Files/WinRAR/installer-winrar-x64-713.exe");
+            mklog(1,'Instlling WinRAR');
+            exec("\"C:\\Program Files\\WinRAR\\installer-winrar-x64-713.exe\" /s");
         }
         else{
-            mklog('warning','Unable to install WinRAR',false);
+            mklog(2,'Unable to install WinRAR');
         }
     }
     public static function path():string|bool{
@@ -25,15 +25,22 @@ class e_winrar{
         }
         return false;
     }
-    public static function dirToRar($inDir,$outRar):bool{
+    public static function dirToRar(string $inDir, string $outRar):bool{
+        $cmd = self::dirToRarCmd($inDir, $outRar);
+        if(!is_string($cmd)){
+            return false;
+        }
+        
+        mklog(1,'Creating rar of ' . $inDir);
+        return cmd::run($cmd);
+    }
+    public static function dirToRarCmd(string $inDir, string $outRar):string|false{
         $path = self::path();
-        if($path !== false){
-            mklog('general','Creating rar of ' . $inDir,false);
-            return cmd::run('"' . $path . '" a -ep1 -r "' . $outRar . '" "' . $inDir . '"');
+        if(!is_string($path)){
+            mklog(2,'WinRAR is not installed');
+            return false;
         }
-        else{
-            mklog('warning','WinRAR is not installed',false);
-        }
-        return false;
+        
+        return '"' . $path . '" a -ep1 -r "' . $outRar . '" "' . $inDir . '"';
     }
 }
