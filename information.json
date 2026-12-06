@@ -1,10 +1,14 @@
 {
-    "id_name": "e_winrar",
-    "version": 3,
-    "author": "tom",
+    "id": "e_winrar",
     "name": "WinRAR executable",
+    "version": "1.4.0",
+    "author": "tom",
     "description": "",
-    "dependencies": {
-        "is_admin":1
-    }
+    "dependencies": [
+        {
+            "id": "e_rar",
+            "min": "1.0.0"
+        }
+    ],
+    "operatingSystems": []
 }
